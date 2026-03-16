@@ -26,7 +26,7 @@ RefineAI turns raw sensor data into structured, actionable intelligence in under
 └──────────────┬────────────────────────┬──────────────────────┘
                │                        │
   ┌────────────▼──────────┐  ┌──────────▼───────────────────┐
-  │  SQLite · SQLAlchemy   │  │  LangGraph  StateGraph        │
+  │   PostgresSQL DB          │  LangGraph  StateGraph        │
   │  AgentExecution table  │  │                               │
   │  (live analytics)      │  │  Supervisor  ──► Safety       │
   └────────────────────────┘  │             ──► Maintenance   │
@@ -35,7 +35,7 @@ RefineAI turns raw sensor data into structured, actionable intelligence in under
                               │             ──► Multi-Agent   │
                               │             ──► No-Data       │
                               │                               │
-                              │  OpenAI GPT-4o / Claude       │
+                              │  OpenAI GPT-4o                │
                               │  (Demo mode — no key needed)  │
                               └───────────────────────────────┘
 ```
@@ -158,8 +158,6 @@ To switch to live LLM responses, add to `.env`:
 
 ```env
 OPENAI_API_KEY=your_key_here
-# or
-ANTHROPIC_API_KEY=your_key_here
 ```
 
 ---
@@ -174,7 +172,7 @@ ANTHROPIC_API_KEY=your_key_here
 | UI Primitives | Radix UI, Lucide icons, Sonner toasts |
 | Backend | FastAPI, Python 3.12, Uvicorn |
 | AI Orchestration | LangGraph 0.5.4 (StateGraph), LangChain Core 0.3 |
-| LLM Providers | OpenAI GPT-4o · Anthropic Claude (configurable) |
+| LLM Providers | OpenAI GPT-4o |
 | Database | SQLite (dev) · PostgreSQL-compatible (prod) |
 | ORM / Validation | SQLAlchemy 2.0, Pydantic v2 |
 
@@ -220,7 +218,7 @@ refineai/
 │   │   ├── database.py            # SQLAlchemy models + AgentExecution table
 │   │   └── schemas.py             # Pydantic v2 request/response schemas
 │   ├── services/
-│   │   ├── llm_service.py         # OpenAI / Anthropic client + demo fallback
+│   │   ├── llm_service.py         # OpenAI GPT-4o client + demo fallback
 │   │   ├── simulation_service.py  # Realistic sensor + analytics data generation
 │   │   └── workflow_service.py    # Workflow CRUD + alert management
 │   └── requirements.txt
@@ -240,17 +238,5 @@ refineai/
 
 ---
 
-## Documentation
-
-| Document | Location |
-|---|---|
-| LLM Assignment Report | `docs/LLM_Assignment_Report.md` · also rendered in-app |
-| Capstone Project Report | `docs/Capstone_Report.md` · also rendered in-app |
-| ROI Analysis | `docs/ROI_Analysis.md` |
-| Product Roadmap | `docs/Product_Roadmap.md` |
-| Patent Brief | `docs/Patent_Brief.md` |
-| LangGraph StateGraph | `langgraph_stategraph.png` |
-
----
 
 *RefineAI v1.0 · Built with LangGraph, FastAPI, and React*
