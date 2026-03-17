@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Bot, GitBranch, BarChart3,
-  FileText, Flame, ChevronRight
+  Flame, ChevronRight
 } from 'lucide-react'
 import { clsx } from 'clsx'
 
@@ -10,7 +10,6 @@ const navItems = [
   { to: '/agents', label: 'AI Agents', icon: Bot },
   { to: '/workflows', label: 'Workflows', icon: GitBranch },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/reports', label: 'Reports', icon: FileText },
 ]
 
 export function Sidebar() {

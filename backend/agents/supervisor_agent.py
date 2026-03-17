@@ -266,6 +266,7 @@ def multi_agent_node(state: RefineAIState) -> RefineAIState:
     """Call two specialist agents and combine their analyses."""
     agents = state["routed_agents"]
     combo_key = "+".join(sorted(agents))
+    node_start = time.time()
     logger.info(f"━━━ [LangGraph] STEP 2 — multi_agent_node: calling [{' + '.join(a.upper() for a in agents)}] ━━━")
 
     from services.llm_service import get_llm_service
@@ -281,7 +282,7 @@ def multi_agent_node(state: RefineAIState) -> RefineAIState:
             confidence_score=demo["confidence_score"],
             decision_type=demo["decision_type"],
             workflow_category=demo["workflow_category"],
-            execution_time_ms=0,
+            execution_time_ms=int((time.time() - node_start) * 1000),
             is_demo_mode=True,
         )
         logger.info(f"  ✓ Multi-agent done (demo) | agents={agents} | confidence={result.confidence_score:.0%}")
@@ -314,7 +315,7 @@ def multi_agent_node(state: RefineAIState) -> RefineAIState:
         confidence_score=avg_confidence,
         decision_type="hybrid",
         workflow_category="Multi-Agent Coordination",
-        execution_time_ms=0,
+        execution_time_ms=int((time.time() - node_start) * 1000),
         is_demo_mode=False,
     )
     return {**state, "result": result.model_dump()}
@@ -322,6 +323,7 @@ def multi_agent_node(state: RefineAIState) -> RefineAIState:
 
 def no_data_node(state: RefineAIState) -> RefineAIState:
     """Return a structured 'data not available' response."""
+    node_start = time.time()
     logger.info("━━━ [LangGraph] STEP 2 — no_data_node: no domain match found ━━━")
     result = AgentQueryResponse(
         agent_name="Supervisor Agent",
@@ -358,7 +360,7 @@ The query did not match any monitored domain (Safety, Maintenance, Energy, or Co
         confidence_score=0.10,
         decision_type="digital",
         workflow_category="Supervisor — Data Not Available",
-        execution_time_ms=0,
+        execution_time_ms=int((time.time() - node_start) * 1000),
         is_demo_mode=True,
     )
     logger.info("  ✓ no_data_node done — returning data-not-available response")
